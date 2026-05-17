@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Phrasal Verbs Flashcards</title>
+    <!-- Fonts béo múp và cute không lỗi Việt hóa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coiny&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FFF0F5; /* Hồng pastel dâu tây */
+            --primary-pink: #FFB6C1; /* Hồng đào nhạt */
+            --dark-pink: #FF69B4; /* Hồng neon ngọt ngào */
+            --bubblegum: #FF85A2; /* Hồng kẹo mút */
+            --text-dark: #4A3E4D; /* Nâu tím sữa */
+            --card-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            --font-cute: 'Coiny', cursive;
+            --font-body: 'Quicksand', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 192, 203, 0.5) 0%, transparent 25%),
+                radial-gradient(circle at 85% 85%, rgba(255, 192, 203, 0.5) 0%, transparent 25%);
+        }
+
+        header {
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            z-index: 5;
+        }
+
+        h1 {
+            font-family: var(--font-cute);
+            font-size: 2.2rem;
+            color: var(--dark-pink);
+            text-shadow: 3px 3px 0px #FFF;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Thống kê học tập thông minh */
+        .stats-bar {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.2);
+            border: 2px solid var(--primary-pink);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Bộ chọn chế độ lọc thông minh + Nút sổ từ */
+        .filter-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid var(--primary-pink);
+            border-radius: 25px;
+            padding: 4px;
+            gap: 4px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--bubblegum);
+            color: white;
+        }
+
+        .btn-toggle-sidebar {
+            border-left: 2px dashed var(--primary-pink) !important;
+            border-radius: 0 20px 20px 0 !important;
+            padding-left: 12px !important;
+            color: var(--dark-pink) !important;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Container chính chứa linh vật thỏ, thẻ và sổ từ */
+        .workspace {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 950px;
+            flex-grow: 1;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Momo Thỏ Hồng đáng yêu */
+        .momo-mascot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 950px) {
+            .workspace {
+                flex-direction: column;
+                margin: 5px 0;
+            }
+            .momo-mascot {
+                width: 100%;
+                flex-direction: row;
+                gap: 10px;
+                height: 60px;
+                margin-bottom: 10px;
+            }
+            .bubble {
+                margin-bottom: 0 !important;
+                margin-left: 10px;
+                max-width: 200px;
+            }
+        }
+
+        .momo-avatar {
+            width: 75px;
+            height: 75px;
+            cursor: pointer;
+            animation: idleWiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes idleWiggle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
+        .bubble {
+            background: white;
+            border: 3px solid var(--primary-pink);
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 12px;
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 150px;
+        }
+
+        .bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: white transparent;
+            display: block;
+            width: 0;
+        }
+
+        .bubble::before {
+            content: "";
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 11px 11px 0;
+            border-style: solid;
+            border-color: var(--primary-pink) transparent;
+            display: block;
+            width: 0;
+            z-index: -1;
+        }
+
+        @media (max-width: 950px) {
+            .bubble::after {
+                bottom: auto;
+                left: -10px;
+                top: 50%;
+                transform: translateY(-50%) rotate(90deg);
+                border-width: 10px 10px 0;
+            }
+            .bubble::before {
+                bottom: auto;
+                left: -14px;
+                top: 50%;
+                transform: translateY(-50%) rotate(90deg);
+                border-width: 11px 11px 0;
+            }
+        }
+
+        /* Perspective cho thẻ Flashcard */
+        .flashcard-container {
+            flex-grow: 1;
+            perspective: 1500px;
+            width: 100%;
+            max-width: 450px;
+            height: 380px;
+            position: relative;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 35px;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Hai mặt của Thẻ */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 35px;
+            background: white;
+            border: 6px solid var(--primary-pink);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Mặt trước */
+        .card-front {
+            background: linear-gradient(135deg, #ffffff 0%, #fff6f8 100%);
+        }
+
+        .card-front::before {
+            content: "🌸";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.4rem;
+            opacity: 0.8;
+        }
+
+        .card-front::after {
+            content: "🌸";
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.4rem;
+            opacity: 0.8;
+        }
+
+        /* Mặt sau */
+        .card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fffcfd 0%, #ffffff 100%);
+            justify-content: space-between;
+        }
+
+        /* Cỡ chữ to béo siêu bắt mắt */
+        .phrasal-text {
+            font-family: var(--font-cute);
+            font-size: 2.8rem;
+            color: var(--dark-pink);
+            line-height: 1.25;
+            word-wrap: break-word;
+            text-shadow: 2px 2px 0px rgba(255, 182, 193, 0.4);
+            max-width: 100%;
+            padding: 0 10px;
+        }
+
+        .meaning-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #3B2E3E;
+            margin-top: auto;
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        /* Hộp Ví dụ đẹp đẽ */
+        .example-box {
+            background: rgba(255, 182, 193, 0.15);
+            border-left: 5px solid var(--bubblegum);
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 1rem;
+            text-align: left;
+            width: 100%;
+            margin-top: auto;
+            color: #4A3E4D;
+            line-height: 1.45;
+        }
+
+        .example-en {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .example-vi {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .hint-click {
+            font-size: 0.8rem;
+            color: #bfaab1;
+            margin-top: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Nút loa phát âm mượt */
+        .audio-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 2px solid var(--primary-pink);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--primary-pink);
+            font-size: 1.15rem;
+            z-index: 10;
+            transition: all 0.1s;
+        }
+
+        .audio-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--primary-pink);
+        }
+
+        /* Bảng sổ từ bên phải */
+        .sidebar-panel {
+            width: 300px;
+            height: 380px;
+            background: white;
+            border: 5px solid var(--primary-pink);
+            border-radius: 35px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-title {
+            font-family: var(--font-cute);
+            color: var(--dark-pink);
+            font-size: 1.25rem;
+            text-align: center;
+            text-shadow: 1px 1px 0px #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 16px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 20px;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            outline: none;
+            color: var(--text-dark);
+            background: #FFF9FA;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            border-color: var(--dark-pink);
+            background: #FFF;
+            box-shadow: 0 0 5px rgba(255, 105, 180, 0.2);
+        }
+
+        .sidebar-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        /* Custom scrollbar siêu mảnh cho sổ từ */
+        .sidebar-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar-list::-webkit-scrollbar-track {
+            background: #FFF0F5;
+            border-radius: 10px;
+        }
+        .sidebar-list::-webkit-scrollbar-thumb {
+            background: var(--primary-pink);
+            border-radius: 10px;
+        }
+
+        .sidebar-item {
+            background: #FFF9FA;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .sidebar-item:hover {
+            background: #FFF0F5;
+            border-color: var(--primary-pink);
+            transform: scale(1.02);
+        }
+
+        .sidebar-item.active-item {
+            background: var(--bubblegum);
+            color: white !important;
+            border-color: var(--dark-pink);
+            box-shadow: 0 4px 8px rgba(255, 133, 162, 0.3);
+        }
+
+        .sidebar-item.active-item .item-front {
+            color: white;
+            text-shadow: none;
+        }
+
+        .sidebar-item.active-item .item-back {
+            color: #FFE4E1;
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow: hidden;
+        }
+
+        .item-front {
+            font-family: var(--font-cute);
+            font-size: 0.95rem;
+            color: var(--dark-pink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-back {
+            font-size: 0.75rem;
+            color: #7A6B7B;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-badge {
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* Lớp phủ mờ nền khi bật Sidebar trên Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(74, 62, 77, 0.3);
+            backdrop-filter: blur(2px);
+            z-index: 98;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Chuyển đổi linh hoạt giữa các màn hình */
+        @media (max-width: 950px) {
+            .sidebar-panel {
+                position: fixed;
+                right: -340px;
+                top: 0;
+                height: 100vh;
+                max-height: 100vh;
+                z-index: 100;
+                border-radius: 35px 0 0 35px;
+                border-right: none;
+                transition: right 0.35s cubic-bezier(0.1, 0.9, 0.2, 1);
+            }
+            .sidebar-panel.active {
+                right: 0;
+            }
+        }
+
+        /* Bộ phím điều khiển mập mạp */
+        .controls-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .btn {
+            background: white;
+            border: 3px solid var(--primary-pink);
+            color: var(--dark-pink);
+            font-family: var(--font-cute);
+            font-size: 1.05rem;
+            padding: 10px 24px;
+            border-radius: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 0px var(--primary-pink);
+            transition: all 0.1s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 4px 0px var(--primary-pink);
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px var(--primary-pink);
+        }
+
+        .btn-side {
+            padding: 12px 20px;
+            font-size: 1.3rem;
+        }
+
+        .btn-flip {
+            background: var(--bubblegum);
+            color: white;
+            border-color: var(--dark-pink);
+            box-shadow: 0 6px 0px var(--dark-pink);
+            font-size: 1.2rem;
+            padding: 12px 36px;
+        }
+
+        .btn-flip:hover {
+            box-shadow: 0 4px 0px var(--dark-pink);
+        }
+
+        .btn-flip:active {
+            box-shadow: 0 0px 0px var(--dark-pink);
+        }
+
+        .btn-learned {
+            font-size: 0.95rem;
+            padding: 10px 22px;
+            border-radius: 20px;
+            background: #FFF;
+        }
+
+        .learned-active {
+            background: #FFD1DC !important;
+            border-color: #FF69B4 !important;
+            color: #FF1493 !important;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #b0a1a6;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .keyboard-hint {
+            background: #F0E6EA;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid #D6C3C9;
+            font-family: monospace;
+            box-shadow: 0 2px 0 #C3B1B7;
+            margin: 0 2px;
+        }
+
+        /* Trạng thái trống */
+        .empty-state {
+            font-size: 1.3rem;
+            color: #8C7B83;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lớp phủ cho Mobile Sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <header>
+        <h1>Cụm Động Từ</h1>
+        <div class="stats-bar">
+            <div class="stat-item">📋 <span id="progress-text">1 / 57</span></div>
+            <div class="stat-item">⭐️ <span id="learned-count">0</span> đã thuộc</div>
+        </div>
+        
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="changeFilter('all')" id="tab-all">Tất Cả (57)</button>
+            <button class="tab-btn" onclick="changeFilter('unlearned')" id="tab-unlearned">Chưa Thuộc (57)</button>
+            <button class="tab-btn" onclick="changeFilter('learned')" id="tab-learned">Đã Thuộc (0)</button>
+            <button class="tab-btn btn-toggle-sidebar" onclick="toggleSidebar()" id="sidebar-toggle-btn">📖 Sổ Từ</button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- Chú thỏ đồng hành Momo -->
+        <div class="momo-mascot">
+            <div class="bubble" id="momo-bubble">Chào bạn yêu! Sẵn sàng ôn luyện cùng Momo chưa?</div>
+            <svg class="momo-avatar" viewBox="0 0 100 100" onclick="momoEncourage()">
+                <!-- Tai thỏ hồng -->
+                <ellipse cx="38" cy="25" rx="10" ry="25" fill="#FFB6C1" stroke="#FF69B4" stroke-width="3" transform="rotate(-10, 38, 25)"/>
+                <ellipse cx="38" cy="25" rx="5" ry="15" fill="#FFF"/>
+                
+                <ellipse cx="62" cy="25" rx="10" ry="25" fill="#FFB6C1" stroke="#FF69B4" stroke-width="3" transform="rotate(10, 62, 25)"/>
+                <ellipse cx="62" cy="25" rx="5" ry="15" fill="#FFF"/>
+                
+                <!-- Khuôn mặt tròn trịa -->
+                <circle cx="50" cy="62" r="28" fill="#FFF" stroke="#FFB6C1" stroke-width="4"/>
+                
+                <!-- Má hồng đào -->
+                <ellipse cx="34" cy="68" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
+                <ellipse cx="66" cy="68" rx="5" ry="3" fill="#FFB6C1" opacity="0.8"/>
+                
+                <!-- Mắt đen tròn xoe long lanh -->
+                <circle cx="40" cy="58" r="3.5" fill="#3B2E3E"/>
+                <circle cx="39" cy="56" r="1.2" fill="#FFF"/>
+                <circle cx="60" cy="58" r="3.5" fill="#3B2E3E"/>
+                <circle cx="59" cy="56" r="1.2" fill="#FFF"/>
+                
+                <!-- Mũi miệng nhỏ xinh hình chữ w -->
+                <path d="M 47,64 Q 50,66 50,64" stroke="#3B2E3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M 50,64 Q 53,66 50,64" stroke="#3B2E3E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Khung lật thẻ chính -->
+        <div class="flashcard-container">
+            <div class="flashcard" id="card" onclick="flipCard()">
+                <!-- Mặt trước (Tiếng Anh) -->
+                <div class="card-face card-front">
+                    <button class="audio-btn" onclick="speakPhrasal(event)" title="Phát âm">🔊</button>
+                    <div class="phrasal-text" id="front-text">...</div>
+                    <div class="hint-click">Chạm để xem nghĩa 🌸</div>
+                </div>
+                <!-- Mặt sau (Tiếng Việt) -->
+                <div class="card-face card-back">
+                    <button class="audio-btn" onclick="speakPhrasal(event)" title="Phát âm">🔊</button>
+                    <div class="meaning-text" id="back-meaning">...</div>
+                    <div class="example-box">
+                        <div class="example-en" id="back-ex-en">...</div>
+                        <div class="example-vi" id="back-ex-vi">...</div>
+                    </div>
+                    <div class="hint-click">Chạm để quay lại mặt trước 🌸</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bảng danh sách sổ từ tiện lợi ở bên phải -->
+        <div class="sidebar-panel" id="sidebar-panel">
+            <div class="sidebar-title">🐰 Sổ Từ Momo</div>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm cụm từ nhanh... 🔍" oninput="renderSidebarList()">
+            </div>
+            <div class="sidebar-list" id="sidebar-list">
+                <!-- Nội dung danh sách sẽ tự sinh bằng JS -->
+            </div>
+        </div>
+    </div>
+
+    <div class="controls-panel">
+        <div class="controls" id="normal-controls">
+            <button class="btn btn-side" onclick="prevCard(event)" title="Cụm trước">◀</button>
+            <button class="btn btn-flip" onclick="flipCardEvent(event)">LẬT THẺ</button>
+            <button class="btn btn-side" onclick="nextCard(event)" title="Cụm tiếp theo">▶</button>
+        </div>
+        
+        <button class="btn btn-learned" onclick="toggleLearned(event)" id="learned-btn">
+            🌸 Đánh dấu đã thuộc
+        </button>
+    </div>
+
+    <footer>
+        Dùng phím <span class="keyboard-hint">Space</span> để lật • Phím <span class="keyboard-hint">◀</span> <span class="keyboard-hint">▶</span> để chuyển thẻ
+    </footer>
+
+    <script>
+        // Danh sách toàn bộ 57 phrasal verbs chuẩn xác từ tệp .docx của bạn
+        const originalFlashcards = [
+          {
+            "front": "get up",
+            "back_meaning": "thức dậy",
+            "back_example_en": "She doesn’t get up early on Sundays.",
+            "back_example_vi": "(Cô ấy không dậy sớm vào Chủ nhật.)"
+          },
+          {
+            "front": "get on",
+            "back_meaning": "lên (xe, tàu)",
+            "back_example_en": "I usually get on the bus at 7 AM to go to work.",
+            "back_example_vi": "(Tôi thường lên xe buýt lúc 7 giờ sáng để đi làm.)"
+          },
+          {
+            "front": "get off",
+            "back_meaning": "xuống (xe, tàu)",
+            "back_example_en": "Make sure you get off at the right station.",
+            "back_example_vi": "(Nhớ xuống ở đúng ga nhé.)"
+          },
+          {
+            "front": "get on / along with",
+            "back_meaning": "hòa hợp với ai đó",
+            "back_example_en": "She doesn’t get on with her new colleagues.",
+            "back_example_vi": "(Cô ấy không hòa hợp với các đồng nghiệp mới.)"
+          },
+          {
+            "front": "get over",
+            "back_meaning": "vượt qua (khó khăn, bệnh tật)",
+            "back_example_en": "It took him weeks to get over the flu.",
+            "back_example_vi": "(Anh ấy mất vài tuần để vượt qua bệnh cúm.)"
+          },
+          {
+            "front": "get rid of",
+            "back_meaning": "loại bỏ",
+            "back_example_en": "We need to get rid of these old clothes.",
+            "back_example_vi": "(Chúng ta cần loại bỏ mấy bộ quần áo cũ này.)"
+          },
+          {
+            "front": "get away with",
+            "back_meaning": "thoát khỏi sự trừng phạt",
+            "back_example_en": "He always gets away with being late to class.",
+            "back_example_vi": "(Anh ấy luôn thoát khỏi sự trừng phạt khi đến lớp muộn.)"
+          },
+          {
+            "front": "take care of",
+            "back_meaning": "chăm sóc",
+            "back_example_en": "She takes care of her younger brother every evening.",
+            "back_example_vi": "(Cô ấy chăm sóc em trai vào mỗi buổi tối.)"
+          },
+          {
+            "front": "take off",
+            "back_meaning": "cất cánh (máy bay), cởi (quần áo)",
+            "back_example_en": "The plane took off an hour late due to the weather.",
+            "back_example_vi": "(Máy bay cất cánh muộn một giờ vì thời tiết.)"
+          },
+          {
+            "front": "take up",
+            "back_meaning": "bắt đầu một thói quen hoặc sở thích",
+            "back_example_en": "She took up painting as a hobby after retirement.",
+            "back_example_vi": "(Cô ấy bắt đầu vẽ như một sở thích sau khi nghỉ hưu.)"
+          },
+          {
+            "front": "take over",
+            "back_meaning": "tiếp quản, đảm nhiệm",
+            "back_example_en": "He will take over as the manager next month.",
+            "back_example_vi": "(Anh ấy sẽ tiếp quản vị trí quản lý vào tháng tới.)"
+          },
+          {
+            "front": "take in",
+            "back_meaning": "hiểu, tiếp thu",
+            "back_example_en": "It was a lot of information to take in at once.",
+            "back_example_vi": "(Có quá nhiều thông tin để tiếp thu cùng một lúc.)"
+          },
+          {
+            "front": "take after",
+            "back_meaning": "giống với ai",
+            "back_example_en": "She really takes after her mother.",
+            "back_example_vi": "(Cô ấy thật sự giống mẹ.)"
+          },
+          {
+            "front": "put off",
+            "back_meaning": "hoãn lại",
+            "back_example_en": "They’ve put off the meeting until next week.",
+            "back_example_vi": "(Họ đã hoãn cuộc họp đến tuần sau.)"
+          },
+          {
+            "front": "put on",
+            "back_meaning": "mặc (quần áo)",
+            "back_example_en": "He put on his jacket before going outside.",
+            "back_example_vi": "(Anh ấy mặc áo khoác trước khi ra ngoài.)"
+          },
+          {
+            "front": "put up with",
+            "back_meaning": "chịu đựng",
+            "back_example_en": "I can’t put up with this noise any longer.",
+            "back_example_vi": "(Tôi không thể chịu đựng tiếng ồn này thêm nữa.)"
+          },
+          {
+            "front": "put out",
+            "back_meaning": "dập tắt (lửa)",
+            "back_example_en": "The firefighters quickly put out the fire.",
+            "back_example_vi": "(Những người lính cứu hỏa đã nhanh chóng dập tắt đám cháy.)"
+          },
+          {
+            "front": "put away",
+            "back_meaning": "cất đi",
+            "back_example_en": "Please put away your toys after playing.",
+            "back_example_vi": "(Làm ơn cất đồ chơi đi sau khi chơi xong.)"
+          },
+          {
+            "front": "put through",
+            "back_meaning": "nối máy",
+            "back_example_en": "Can you put me through to the manager, please?",
+            "back_example_vi": "(Bạn có thể nối máy cho tôi gặp quản lý được không?)"
+          },
+          {
+            "front": "break down",
+            "back_meaning": "hỏng hóc (máy móc), suy sụp (tinh thần)",
+            "back_example_en": "Her car broke down on the way to the airport.",
+            "back_example_vi": "(Xe của cô ấy bị hỏng trên đường ra sân bay.)"
+          },
+          {
+            "front": "break out",
+            "back_meaning": "bùng nổ, bùng phát",
+            "back_example_en": "A fire broke out in the kitchen last night.",
+            "back_example_vi": "(Một đám cháy đã bùng phát trong nhà bếp tối qua.)"
+          },
+          {
+            "front": "break up",
+            "back_meaning": "chia tay, kết thúc mối quan hệ",
+            "back_example_en": "They broke up after five years of dating.",
+            "back_example_vi": "(Họ đã chia tay sau năm năm hẹn hò.)"
+          },
+          {
+            "front": "break into",
+            "back_meaning": "đột nhập",
+            "back_example_en": "Someone broke into their house last night.",
+            "back_example_vi": "(Ai đó đã đột nhập vào nhà họ tối qua.)"
+          },
+          {
+            "front": "break through",
+            "back_meaning": "đột phá",
+            "back_example_en": "The scientists finally broke through in their research.",
+            "back_example_vi": "(Các nhà khoa học cuối cùng đã đột phá trong nghiên cứu của họ.)"
+          },
+          {
+            "front": "look after",
+            "back_meaning": "chăm sóc",
+            "back_example_en": "Can you look after the baby while I’m out?",
+            "back_example_vi": "(Bạn có thể chăm sóc em bé khi tôi ra ngoài không?)"
+          },
+          {
+            "front": "look for",
+            "back_meaning": "tìm kiếm",
+            "back_example_en": "She’s looking for her keys everywhere.",
+            "back_example_vi": "(Cô ấy đang tìm kiếm chìa khóa ở khắp nơi.)"
+          },
+          {
+            "front": "look up",
+            "back_meaning": "tra cứu",
+            "back_example_en": "I need to look up the word in the dictionary.",
+            "back_example_vi": "(Tôi cần tra cứu từ này trong từ điển.)"
+          },
+          {
+            "front": "look forward to",
+            "back_meaning": "mong đợi",
+            "back_example_en": "I’m really looking forward to our vacation next month.",
+            "back_example_vi": "(Tôi thực sự mong đợi kỳ nghỉ của chúng ta vào tháng tới.)"
+          },
+          {
+            "front": "look out",
+            "back_meaning": "cẩn thận, coi chừng",
+            "back_example_en": "Look out! There’s a car coming.",
+            "back_example_vi": "(Cẩn thận! Có một chiếc xe đang đến.)"
+          },
+          {
+            "front": "look up to",
+            "back_meaning": "kính trọng, ngưỡng mộ",
+            "back_example_en": "He really looks up to his older brother.",
+            "back_example_vi": "(Anh ấy thực sự kính trọng anh trai của mình.)"
+          },
+          {
+            "front": "look down on",
+            "back_meaning": "coi thường",
+            "back_example_en": "She tends to look down on people who don’t have a degree.",
+            "back_example_vi": "(Cô ấy có xu hướng coi thường những người không có bằng cấp.)"
+          },
+          {
+            "front": "come across",
+            "back_meaning": "tình cờ gặp",
+            "back_example_en": "I came across an old friend while shopping yesterday.",
+            "back_example_vi": "(Tôi tình cờ gặp một người bạn cũ khi đang đi mua sắm hôm qua.)"
+          },
+          {
+            "front": "come out",
+            "back_meaning": "xuất bản, lộ ra",
+            "back_example_en": "Her new book came out last week and is already a bestseller.",
+            "back_example_vi": "(Cuốn sách mới của cô ấy đã xuất bản tuần trước và đã trở thành sách bán chạy nhất.)"
+          },
+          {
+            "front": "come back",
+            "back_meaning": "trở lại",
+            "back_example_en": "They plan to come back to their hometown after several years abroad.",
+            "back_example_vi": "(Họ dự định trở lại quê hương sau vài năm ở nước ngoài.)"
+          },
+          {
+            "front": "come up with",
+            "back_meaning": "nghĩ ra, đưa ra (ý tưởng, giải pháp)",
+            "back_example_en": "She came up with a brilliant solution to the problem.",
+            "back_example_vi": "(Cô ấy đã nghĩ ra một giải pháp tuyệt vời cho vấn đề.)"
+          },
+          {
+            "front": "come down with",
+            "back_meaning": "đổ bệnh",
+            "back_example_en": "He came down with the flu and had to stay in bed for a week.",
+            "back_example_vi": "(Anh ấy bị cảm cúm và phải nằm trên giường suốt một tuần.)"
+          },
+          {
+            "front": "go on",
+            "back_meaning": "tiếp tục",
+            "back_example_en": "The speaker went on talking despite the interruption.",
+            "back_example_vi": "(Diễn giả tiếp tục nói bất chấp sự gián đoạn.)"
+          },
+          {
+            "front": "go out",
+            "back_meaning": "ra ngoài, đi chơi",
+            "back_example_en": "We went out for dinner last night.",
+            "back_example_vi": "(Chúng tôi đã ra ngoài ăn tối tối qua.)"
+          },
+          {
+            "front": "go over",
+            "back_meaning": "xem lại, kiểm tra",
+            "back_example_en": "Let's go over the plans one more time before we start.",
+            "back_example_vi": "(Hãy xem lại các kế hoạch một lần nữa trước khi chúng ta bắt đầu.)"
+          },
+          {
+            "front": "go through",
+            "back_meaning": "trải qua",
+            "back_example_en": "They went through a lot of difficulties during the project.",
+            "back_example_vi": "(Họ đã trải qua rất nhiều khó khăn trong suốt dự án.)"
+          },
+          {
+            "front": "go off",
+            "back_meaning": "nổ (bom), reo (chuông), hỏng (thức ăn)",
+            "back_example_en": "The alarm went off at 6 AM, waking everyone up.",
+            "back_example_vi": "(Chuông báo thức đã reo lúc 6 giờ sáng, đánh thức mọi người dậy.)"
+          },
+          {
+            "front": "make up",
+            "back_meaning": "trang điểm, bịa chuyện, cấu thành",
+            "back_example_en": "She made up a story to avoid getting into trouble.",
+            "back_example_vi": "(Cô ấy đã bịa ra một câu chuyện để tránh rắc rối.)"
+          },
+          {
+            "front": "make out",
+            "back_meaning": "nhìn, nghe, hoặc hiểu ra",
+            "back_example_en": "I can barely make out the writing on this old document.",
+            "back_example_vi": "(Tôi hầu như không thể nhìn ra chữ viết trên tài liệu cũ này.)"
+          },
+          {
+            "front": "make up for",
+            "back_meaning": "đền bù, bù đắp",
+            "back_example_en": "We hope this lovely gift will make up for the late delivery.",
+            "back_example_vi": "(Chúng tôi hy vọng món quà dễ thương này sẽ bù đắp cho việc giao hàng trễ.)"
+          },
+          {
+            "front": "make off",
+            "back_meaning": "trốn thoát",
+            "back_example_en": "The thieves made off with a large sum of money.",
+            "back_example_vi": "(Những tên trộm đã trốn thoát với một khoản tiền lớn.)"
+          },
+          {
+            "front": "make for",
+            "back_meaning": "đi về phía",
+            "back_example_en": "We made for the nearest shelter when it started to rain.",
+            "back_example_vi": "(Chúng tôi đi về phía chỗ trú gần nhất khi trời bắt đầu mưa.)"
+          },
+          {
+            "front": "make fun of",
+            "back_meaning": "chế nhạo, lấy ra làm trò cười",
+            "back_example_en": "It's not nice to make fun of someone's accent.",
+            "back_example_vi": "(Thật không hay khi chế nhạo giọng nói của ai đó.)"
+          },
+          {
+            "front": "turn off",
+            "back_meaning": "tắt (thiết bị)",
+            "back_example_en": "Don't forget to turn off the lights when you leave.",
+            "back_example_vi": "(Đừng quên tắt đèn khi bạn rời đi.)"
+          },
+          {
+            "front": "turn on",
+            "back_meaning": "bật (thiết bị)",
+            "back_example_en": "She turned on the radio to listen to the news.",
+            "back_example_vi": "(Cô ấy bật radio để nghe tin tức.)"
+          },
+          {
+            "front": "turn down",
+            "back_meaning": "từ chối",
+            "back_example_en": "He turned down the job offer because it didn't pay enough.",
+            "back_example_vi": "(Anh ấy từ chối lời mời làm việc vì mức lương không đủ cao.)"
+          },
+          {
+            "front": "turn up",
+            "back_meaning": "xuất hiện, tăng (âm lượng)",
+            "back_example_en": "She turned up at the party unexpectedly.",
+            "back_example_vi": "(Cô ấy xuất hiện tại bữa tiệc một cách bất ngờ.)"
+          },
+          {
+            "front": "turn around",
+            "back_meaning": "quay lại, cải thiện tình hình",
+            "back_example_en": "The company managed to turn around its financial situation.",
+            "back_example_vi": "(Công ty đã xoay chuyển được tình hình tài chính của mình.)"
+          },
+          {
+            "front": "run out of",
+            "back_meaning": "hết (cái gì đó)",
+            "back_example_en": "We've run out of sugar, can you buy some more?",
+            "back_example_vi": "(Chúng ta đã hết đường, bạn có thể mua thêm không?)"
+          },
+          {
+            "front": "run into",
+            "back_meaning": "tình cờ gặp",
+            "back_example_en": "I ran into my old teacher at the supermarket.",
+            "back_example_vi": "(Tôi tình cờ gặp giáo viên cũ của mình ở siêu thị.)"
+          },
+          {
+            "front": "run away",
+            "back_meaning": "chạy trốn",
+            "back_example_en": "The boy ran away from home but came back after a few hours.",
+            "back_example_vi": "(Cậu bé đã chạy trốn khỏi nhà nhưng quay lại sau vài giờ.)"
+          },
+          {
+            "front": "run over",
+            "back_meaning": "cán qua, đè qua (bằng xe)",
+            "back_example_en": "She accidentally ran over a squirrel while driving.",
+            "back_example_vi": "(Cô ấy vô tình cán qua một con sóc khi đang lái xe.)"
+          },
+          {
+            "front": "run down",
+            "back_meaning": "kiệt sức",
+            "back_example_en": "After working long hours, he felt completely run down.",
+            "back_example_vi": "(Sau khi làm việc nhiều giờ liền, anh ấy cảm thấy hoàn toàn kiệt sức.)"
+          }
+        ];
+
+        let filteredFlashcards = [...originalFlashcards];
+        let currentIndex = 0;
+        let activeFilter = 'all'; // 'all', 'unlearned', 'learned'
+        const learnedIndexes = new Set(); // Chứa các chỉ số của thẻ đã thuộc (theo mảng original)
+
+        const cardEl = document.getElementById('card');
+        const frontTextEl = document.getElementById('front-text');
+        const backMeaningEl = document.getElementById('back-meaning');
+        const backExEnEl = document.getElementById('back-ex-en');
+        const backExViEl = document.getElementById('back-ex-vi');
+        const progressTextEl = document.getElementById('progress-text');
+        const learnedCountEl = document.getElementById('learned-count');
+        const learnedBtn = document.getElementById('learned-btn');
+        const momoBubble = document.getElementById('momo-bubble');
+
+        // Lời động viên đáng yêu từ Momo
+        const momoQuotes = [
+            "Bạn của Momo siêu đỉnh luôn! Cố lên nhé! ✨",
+            "Mỗi từ học được là một bước tiến gần hơn với điểm 10 nha! 🥰",
+            "Trông bạn tập trung học bài xinh/đẹp trai xỉu luôn á! 🌸",
+            "Có từ nào khó quá không? Cứ gõ phím loa để nghe Momo đọc nha! 🔊",
+            "Wow! Đã nhớ được một mớ từ rồi kìa, Momo tự hào ghê! 🎉",
+            "Đừng từ bỏ nhé, bạn đang làm rất rất tốt luôn! 💪",
+            "Phải thuộc hết đống này mới đi ăn dâu tây cùng Momo được nha! 🍓"
+        ];
+
+        function updateMomoMessage(text) {
+            momoBubble.textContent = text;
+            momoBubble.style.animation = 'none';
+            momoBubble.offsetHeight; // Kích hoạt làm mới layout để tạo chuyển động động
+            momoBubble.style.animation = 'bounceIn 0.5s ease';
+        }
+
+        function momoEncourage() {
+            const randomQuote = momoQuotes[Math.floor(Math.random() * momoQuotes.length)];
+            updateMomoMessage(randomQuote);
+        }
+
+        // Bật/tắt Sổ từ linh hoạt
+        function toggleSidebar() {
+            const panel = document.getElementById('sidebar-panel');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isMobile = window.innerWidth <= 950;
+            
+            if (isMobile) {
+                panel.classList.toggle('active');
+                overlay.classList.toggle('active');
+            } else {
+                if (panel.style.display === 'none') {
+                    panel.style.display = 'flex';
+                    updateMomoMessage("Momo đã mở sổ từ cho bạn tra cứu rồi nè! 📖✨");
+                } else {
+                    panel.style.display = 'none';
+                    updateMomoMessage("Đã ẩn sổ từ cho giao diện rộng rãi rồi nhé! 🌸");
+                }
+            }
+        }
+
+        // Tạo danh sách từ bên Sổ từ
+        function renderSidebarList() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const listEl = document.getElementById('sidebar-list');
+            listEl.innerHTML = '';
+            
+            let currentActiveWord = filteredFlashcards[currentIndex]?.front;
+
+            originalFlashcards.forEach((item, index) => {
+                // Lọc theo từ khóa tìm kiếm (Tiếng Anh hoặc nghĩa tiếng Việt)
+                if (item.front.toLowerCase().includes(query) || item.back_meaning.toLowerCase().includes(query)) {
+                    const isLearned = learnedIndexes.has(index);
+                    const isActive = (currentActiveWord === item.front);
+                    
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `sidebar-item ${isActive ? 'active-item' : ''}`;
+                    itemEl.onclick = () => selectWord(index);
+                    
+                    itemEl.innerHTML = `
+                        <div class="item-info">
+                            <div class="item-front">${item.front}</div>
+                            <div class="item-back">${item.back_meaning}</div>
+                        </div>
+                        <div class="item-badge">${isLearned ? '💖' : '🌸'}</div>
+                    `;
+                    listEl.appendChild(itemEl);
+                    
+                    // Tự động cuộn đến từ đang hoạt động để người dùng dễ theo dõi
+                    if (isActive) {
+                        setTimeout(() => {
+                            itemEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 50);
+                    }
+                }
+            });
+        }
+
+        // Chọn từ từ Sổ từ để nhảy trực tiếp tới thẻ đó
+        function selectWord(originalIndex) {
+            // Chuyển về bộ lọc "Tất cả" để chắc chắn hiển thị từ được chọn
+            if (activeFilter !== 'all') {
+                activeFilter = 'all';
+                filterData();
+            }
+            
+            currentIndex = originalIndex;
+            updateCard();
+            renderSidebarList();
+            
+            // Đóng sidebar trên điện thoại sau khi chọn
+            if (window.innerWidth <= 950) {
+                document.getElementById('sidebar-panel').classList.remove('active');
+                document.getElementById('sidebar-overlay').classList.remove('active');
+            }
+            
+            updateMomoMessage(`Momo đã lật đến cụm từ "${originalFlashcards[originalIndex].front}" rồi nhé! 🥰`);
+        }
+
+        function filterData() {
+            if (activeFilter === 'all') {
+                filteredFlashcards = [...originalFlashcards];
+            } else if (activeFilter === 'unlearned') {
+                filteredFlashcards = originalFlashcards.filter((_, idx) => !learnedIndexes.has(idx));
+            } else if (activeFilter === 'learned') {
+                filteredFlashcards = originalFlashcards.filter((_, idx) => learnedIndexes.has(idx));
+            }
+
+            // Đồng bộ tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (activeFilter === 'all') document.getElementById('tab-all').classList.add('active');
+            if (activeFilter === 'unlearned') document.getElementById('tab-unlearned').classList.add('active');
+            if (activeFilter === 'learned') document.getElementById('tab-learned').classList.add('active');
+
+            // Đồng bộ số lượng nhãn trên tab
+            document.getElementById('tab-all').textContent = `Tất Cả (${originalFlashcards.length})`;
+            document.getElementById('tab-unlearned').textContent = `Chưa Thuộc (${originalFlashcards.length - learnedIndexes.size})`;
+            document.getElementById('tab-learned').textContent = `Đã Thuộc (${learnedIndexes.size})`;
+
+            currentIndex = 0;
+            updateCard();
+        }
+
+        function changeFilter(filterType) {
+            activeFilter = filterType;
+            filterData();
+            updateMomoMessage(`Đã chuyển sang xem các từ ${filterType === 'all' ? 'tất cả' : filterType === 'learned' ? 'đã thuộc' : 'chưa thuộc'} rồi đó! ✨`);
+        }
+
+        function updateCard() {
+            const isFlipped = cardEl.classList.contains('flipped');
+            if (isFlipped) {
+                cardEl.classList.remove('flipped');
+                setTimeout(applyData, 250);
+            } else {
+                applyData();
+            }
+        }
+
+        function applyData() {
+            if (filteredFlashcards.length === 0) {
+                frontTextEl.innerHTML = `<div class="empty-state">🌸 Hết thẻ rồi!<br><span style="font-size:0.9rem; font-weight:normal;">Nhấp "Tất Cả" để học lại nhé!</span></div>`;
+                backMeaningEl.textContent = "Không có dữ liệu";
+                backExEnEl.textContent = "";
+                backExViEl.textContent = "";
+                progressTextEl.textContent = "0 / 0";
+                learnedBtn.style.display = "none";
+                document.getElementById('normal-controls').style.opacity = "0.5";
+                renderSidebarList();
+                return;
+            }
+
+            document.getElementById('normal-controls').style.opacity = "1";
+            learnedBtn.style.display = "flex";
+
+            const currentData = filteredFlashcards[currentIndex];
+            frontTextEl.textContent = currentData.front;
+            backMeaningEl.textContent = currentData.back_meaning;
+            backExEnEl.textContent = currentData.back_example_en;
+            backExViEl.textContent = currentData.back_example_vi;
+            
+            progressTextEl.textContent = `${currentIndex + 1} / ${filteredFlashcards.length}`;
+            learnedCountEl.textContent = learnedIndexes.size;
+
+            // Kiểm tra xem thẻ hiện tại (tính theo original) đã thuộc chưa
+            const origIndex = originalFlashcards.findIndex(item => item.front === currentData.front);
+            
+            if (learnedIndexes.has(origIndex)) {
+                learnedBtn.innerHTML = "💖 Đã thuộc rồi!";
+                learnedBtn.classList.add('learned-active');
+            } else {
+                learnedBtn.innerHTML = "🌸 Đánh dấu đã thuộc";
+                learnedBtn.classList.remove('learned-active');
+            }
+            
+            // Cập nhật lại danh sách của sổ từ để đổi màu từ đang học hiện tại
+            renderSidebarList();
+        }
+
+        function flipCard() {
+            if (filteredFlashcards.length === 0) return;
+            cardEl.classList.toggle('flipped');
+        }
+
+        function flipCardEvent(e) {
+            e.stopPropagation();
+            flipCard();
+        }
+
+        function nextCard(e) {
+            if (e) e.stopPropagation();
+            if (filteredFlashcards.length === 0) return;
+            currentIndex = (currentIndex + 1) % filteredFlashcards.length;
+            updateCard();
+            
+            // Momo động viên ngẫu nhiên khi chuyển thẻ
+            if (Math.random() < 0.3) {
+                momoEncourage();
+            }
+        }
+
+        function prevCard(e) {
+            if (e) e.stopPropagation();
+            if (filteredFlashcards.length === 0) return;
+            currentIndex = (currentIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+            updateCard();
+        }
+
+        function toggleLearned(e) {
+            e.stopPropagation();
+            if (filteredFlashcards.length === 0) return;
+
+            const currentData = filteredFlashcards[currentIndex];
+            const origIndex = originalFlashcards.findIndex(item => item.front === currentData.front);
+
+            if (learnedIndexes.has(origIndex)) {
+                learnedIndexes.delete(origIndex);
+                updateMomoMessage("Ơ thế là bạn vẫn chưa thuộc từ này à? Ôn lại thôii! 💪");
+            } else {
+                learnedIndexes.add(origIndex);
+                updateMomoMessage("Tuyệt đỉnh cú mèo! Đã lưu cụm từ này vào tủ đã học! 🎉🌱");
+                
+                // Tự động nhảy sang từ tiếp theo nếu học thuộc
+                setTimeout(() => {
+                    if (activeFilter !== 'all') {
+                        filterData(); // Sẽ lọc từ vừa học đi
+                    } else {
+                        nextCard();
+                    }
+                }, 500);
+            }
+            
+            learnedCountEl.textContent = learnedIndexes.size;
+            filterData(); // Đồng bộ lại dữ liệu hiển thị
+        }
+
+        function speakPhrasal(e) {
+            e.stopPropagation();
+            if (filteredFlashcards.length === 0) return;
+
+            const currentData = filteredFlashcards[currentIndex];
+            const text = currentData.front;
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Dừng tất cả phát âm dang dở
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // Giảm nhẹ tốc độ phát âm để dễ nghe rõ
+                window.speechSynthesis.speak(utterance);
+            } else {
+                updateMomoMessage("Trình duyệt không hỗ trợ công cụ phát âm rồi 😭");
+            }
+        }
+
+        // Điều khiển nhanh bằng bàn phím
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.key === 'ArrowRight') {
+                nextCard();
+            } else if (e.key === 'ArrowLeft') {
+                prevCard();
+            }
+        });
+
+        // Tải trang lần đầu tiên
+        window.onload = () => {
+            filterData();
+        };
+    </script>
+</body>
+</html>
